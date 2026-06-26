@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowCraft - Low-Code Builder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="dark-theme">
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h1>FlowCraft <span class="version">v1.0</span></h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="template-selector">
+                    <label for="template-select">Templates:</label>
+                    <select id="template-select" class="custom-select">
+                        <option value="none" selected>Selecione um exemplo...</option>
+                        <option value="lead-routing">Roteamento de Leads (Webhook → Condicional → Slack)</option>
+                        <option value="crypto-alert">Alerta Diário de Cripto (Agendador → API → E-mail)</option>
+                        <option value="data-sync">Sincronização de Dados (API → Transformador → Log)</option>
+                    </select>
+                </div>
+                
+                <button id="btn-clear" class="btn btn-secondary" title="Limpar todo o canvas">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Limpar
+                </button>
+                
+                <button id="btn-execute" class="btn btn-primary" title="Executar o fluxo ativo">
+                    <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <svg class="icon-stop hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/></svg>
+                    Executar Fluxo
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body: Sidebar, Canvas, Config Side-Panel -->
+        <div class="app-body">
+            <!-- Sidebar: Available Nodes -->
+            <aside class="node-sidebar">
+                <div class="sidebar-section">
+                    <h3>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        Gatilhos (Triggers)
+                    </h3>
+                    <p class="section-desc">Arrastados para iniciar o fluxo</p>
+                    <div class="node-palette-list">
+                        <div class="palette-item" data-type="webhook_trigger" draggable="true">
+                            <div class="node-badge trigger"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+                            <span>Webhook de Entrada</span>
+                        </div>
+                        <div class="palette-item" data-type="schedule_trigger" draggable="true">
+                            <div class="node-badge trigger"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>Agendador (Cron)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Lógica & Dados
+                    </h3>
+                    <p class="section-desc">Filtros e transformações</p>
+                    <div class="node-palette-list">
+                        <div class="palette-item" data-type="if_else" draggable="true">
+                            <div class="node-badge logic"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>Condicional (If / Else)</span>
+                        </div>
+                        <div class="palette-item" data-type="json_transformer" draggable="true">
+                            <div class="node-badge logic"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                            <span>Transformar JSON</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                        Ações (Actions)
+                    </h3>
+                    <p class="section-desc">Efeitos colaterais e integrações</p>
+                    <div class="node-palette-list">
+                        <div class="palette-item" data-type="send_email" draggable="true">
+                            <div class="node-badge action"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>Enviar E-mail</span>
+                        </div>
+                        <div class="palette-item" data-type="slack_alert" draggable="true">
+                            <div class="node-badge action"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><rect x="7" y="7" width="3" height="9"/><rect x="14" y="7" width="3" height="9"/><rect x="7" y="7" width="10" height="3"/><rect x="7" y="14" width="10" height="3"/></svg>
+                            <span>Notificar Slack</span>
+                        </div>
+                        <div class="palette-item" data-type="http_request" draggable="true">
+                            <div class="node-badge action"></div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            <span>Requisição HTTP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructions-panel">
+                    <h4>💡 Instruções</h4>
+                    <p>1. Arraste nós da barra lateral para o canvas.</p>
+                    <p>2. Clique em uma porta de saída (círculo roxo à direita) e arraste até uma porta de entrada (círculo à esquerda) de outro nó.</p>
+                    <p>3. Clique em um nó para configurá-lo no painel lateral direito.</p>
+                    <p>4. Aperte "Executar Fluxo" para ver a execução animada.</p>
+                </div>
+            </aside>
+
+            <!-- Workspace Canvas -->
+            <main class="canvas-area" id="canvas-area">
+                <!-- SVG layer for connections -->
+                <svg id="svg-canvas" class="svg-connections">
+                    <!-- Definitions for markers (arrows) -->
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+                        </marker>
+                        <marker id="arrow-success" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                        </marker>
+                    </defs>
+                </svg>
+                
+                <!-- Dropped Nodes will be rendered here dynamically -->
+                <div id="nodes-container" class="nodes-container"></div>
+                
+                <!-- Context Help / Empty State -->
+                <div id="canvas-empty-state" class="empty-state">
+                    <p>Canvas Vazio</p>
+                    <span>Arraste um Gatilho para começar</span>
+                </div>
+            </main>
+
+            <!-- Configuration Side Panel -->
+            <aside class="config-panel collapsed" id="config-panel">
+                <div class="config-header">
+                    <h3 id="config-node-title">Configurar Nó</h3>
+                    <button id="btn-close-config" class="btn-close">&times;</button>
+                </div>
+                <div class="config-body" id="config-body">
+                    <!-- Dynamic properties form loaded by JS -->
+                </div>
+                <div class="config-footer">
+                    <button id="btn-delete-node" class="btn btn-danger">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        Excluir Nó
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer / Logs Console Panel -->
+        <footer class="app-console">
+            <div class="console-header">
+                <div class="console-title">
+                    <span class="pulse-indicator idle" id="status-indicator"></span>
+                    <h3>Console de Execução</h3>
+                </div>
+                <div class="console-actions">
+                    <button id="btn-clear-console" class="btn btn-small btn-secondary">Limpar Logs</button>
+                    <button id="btn-toggle-console" class="btn-toggle-console">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="console-log-area" id="console-logs">
+                <div class="log-line system-msg">FlowCraft inicializado. Crie ou selecione um fluxo de automação e clique em "Executar Fluxo".</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/nodes.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

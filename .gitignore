@@ -1,0 +1,25 @@
+# Security & Credentials (Golden Rule)
+.env
+.env.*
+config.txt
+credentials.json
+*.pem
+*.key
+secrets.*
+
+# OS Files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE & Text Editor Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.project
+.classpath
+.settings/

@@ -1,0 +1,802 @@
+/* FlowCraft CSS Stylesheet - Design System & Visuals */
+
+:root {
+    --bg-main: #090d16;
+    --bg-sidebar: #0f1422;
+    --bg-card: rgba(21, 28, 48, 0.65);
+    --bg-card-hover: rgba(29, 38, 64, 0.85);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.18);
+    
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-glow: rgba(99, 102, 241, 0.3);
+    
+    --accent: #8b5cf6;
+    
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.25);
+    
+    --error: #f43f5e;
+    --error-glow: rgba(244, 63, 94, 0.25);
+    
+    --warning: #f59e0b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dark: #64748b;
+    
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    --header-height: 70px;
+    --console-height: 200px;
+    --sidebar-width: 280px;
+    --config-width: 340px;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body.dark-theme {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Utility Layouts */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Header */
+.app-header {
+    height: var(--header-height);
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.logo-area h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.version {
+    font-size: 10px;
+    background-color: rgba(255,255,255,0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.template-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.template-selector label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.custom-select {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color-scheme: dark;
+}
+
+.custom-select:hover {
+    border-color: var(--border-hover);
+    background-color: rgba(255,255,255,0.08);
+}
+
+.custom-select option,
+.form-select option {
+    background-color: var(--bg-sidebar);
+    color: var(--text-main);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 38px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+}
+
+.btn-secondary {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-color: var(--border-hover);
+}
+
+.btn-danger {
+    background-color: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    color: #fda4af;
+}
+
+.btn-danger:hover {
+    background-color: var(--error);
+    color: white;
+}
+
+.btn-small {
+    height: 28px;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+/* App Body (Sidebar + Canvas + Config Panel) */
+.app-body {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    height: calc(100vh - var(--header-height) - var(--console-height));
+}
+
+/* Node Sidebar */
+.node-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    overflow-y: auto;
+    z-index: 5;
+}
+
+.sidebar-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.section-desc {
+    font-size: 11px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.node-palette-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.palette-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background-color: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: grab;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.palette-item:hover {
+    background-color: rgba(255,255,255,0.07);
+    border-color: var(--border-hover);
+    transform: translateX(2px);
+}
+
+.palette-item:active {
+    cursor: grabbing;
+}
+
+.node-badge {
+    width: 6px;
+    height: 18px;
+    border-radius: 3px;
+}
+.node-badge.trigger { background-color: var(--success); }
+.node-badge.logic { background-color: var(--accent); }
+.node-badge.action { background-color: var(--primary); }
+
+.instructions-panel {
+    margin-top: auto;
+    background-color: rgba(99, 102, 241, 0.05);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.instructions-panel h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+}
+
+.instructions-panel p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+.instructions-panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* Canvas Area */
+.canvas-area {
+    flex: 1;
+    position: relative;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+    overflow: auto;
+    outline: none;
+}
+
+.svg-connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.connection-path {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3;
+    pointer-events: stroke;
+    cursor: pointer;
+    transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.connection-path:hover {
+    stroke: var(--error);
+    stroke-width: 5;
+}
+
+.connection-path.running {
+    stroke-dasharray: 8, 8;
+    animation: flow-dash 1s linear infinite;
+    stroke: var(--accent);
+}
+
+.connection-path.success {
+    stroke: var(--success);
+}
+
+.connection-path.error {
+    stroke: var(--error);
+}
+
+@keyframes flow-dash {
+    to {
+        stroke-dashoffset: -16;
+    }
+}
+
+.nodes-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none; /* so click passes through unless node is clicked */
+}
+
+.empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--text-dark);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.empty-state p {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.empty-state span {
+    font-size: 13px;
+}
+
+/* Canvas Node Elements */
+.canvas-node {
+    position: absolute;
+    width: 220px;
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: move;
+    pointer-events: all;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.canvas-node:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.canvas-node.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* Node States during simulation */
+.canvas-node.running {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--primary-glow);
+    animation: pulse-glow-running 1s infinite alternate;
+}
+
+.canvas-node.success {
+    border-color: var(--success);
+    box-shadow: 0 0 15px var(--success-glow);
+}
+
+.canvas-node.error {
+    border-color: var(--error);
+    box-shadow: 0 0 15px var(--error-glow);
+}
+
+@keyframes pulse-glow-running {
+    from {
+        box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+    }
+}
+
+/* Node Contents */
+.node-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.node-icon-wrapper {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.canvas-node.trigger .node-icon-wrapper {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+}
+.canvas-node.logic .node-icon-wrapper {
+    background-color: rgba(139, 92, 246, 0.15);
+    color: var(--accent);
+}
+.canvas-node.action .node-icon-wrapper {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: var(--primary);
+}
+
+.node-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.node-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Node Ports (Connecting Points) */
+.node-port {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--bg-main);
+    border: 2px solid var(--text-dark);
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: crosshair;
+    z-index: 20;
+    transition: all 0.2s ease;
+}
+
+.node-port:hover {
+    background-color: var(--primary);
+    border-color: #a5b4fc;
+    transform: translateY(-50%) scale(1.3);
+}
+
+.node-port.input-port {
+    left: -7px;
+}
+
+.node-port.output-port {
+    right: -7px;
+    border-color: var(--primary);
+}
+
+/* Specific Multi-outputs for If-Else node */
+.node-port.output-true {
+    top: 33%;
+    right: -7px;
+    border-color: var(--success);
+}
+.node-port.output-true::after {
+    content: "T";
+    position: absolute;
+    right: 14px;
+    top: -5px;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.node-port.output-false {
+    top: 67%;
+    right: -7px;
+    border-color: var(--error);
+}
+.node-port.output-false::after {
+    content: "F";
+    position: absolute;
+    right: 14px;
+    top: -5px;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--error);
+}
+
+/* Config Panel side drawer */
+.config-panel {
+    width: var(--config-width);
+    background-color: var(--bg-sidebar);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 15;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.config-panel.collapsed {
+    transform: translateX(100%);
+}
+
+.config-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.config-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-close:hover {
+    color: var(--text-main);
+}
+
+.config-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.config-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Config Form Elements */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-input, .form-textarea, .form-select {
+    background-color: rgba(0,0,0,0.25);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-main);
+    padding: 10px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    color-scheme: dark;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--primary);
+}
+
+.form-textarea {
+    resize: vertical;
+    font-family: var(--font-mono);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Execution Console Panel */
+.app-console {
+    height: var(--console-height);
+    background-color: var(--bg-sidebar);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transition: height 0.2s ease;
+}
+
+.app-console.collapsed {
+    height: 42px;
+}
+
+.console-header {
+    height: 42px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0,0,0,0.1);
+}
+
+.console-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.console-title h3 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.pulse-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.pulse-indicator.idle {
+    background-color: var(--text-dark);
+}
+
+.pulse-indicator.running {
+    background-color: var(--accent);
+    box-shadow: 0 0 8px var(--primary-glow);
+    animation: pulse-indicator-anim 1s infinite alternate;
+}
+
+@keyframes pulse-indicator-anim {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+.console-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-toggle-console {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.btn-toggle-console:hover {
+    color: var(--text-main);
+}
+
+.app-console.collapsed .btn-toggle-console svg {
+    transform: rotate(180deg);
+}
+
+.console-log-area {
+    flex: 1;
+    padding: 12px 20px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    background-color: rgba(0,0,0,0.15);
+}
+
+.log-line {
+    margin-bottom: 4px;
+    word-break: break-all;
+    border-left: 3px solid transparent;
+    padding-left: 8px;
+}
+
+.log-line.system-msg {
+    color: var(--text-dark);
+}
+
+.log-line.info-msg {
+    color: var(--text-muted);
+    border-color: var(--primary);
+}
+
+.log-line.success-msg {
+    color: var(--success);
+    border-color: var(--success);
+}
+
+.log-line.error-msg {
+    color: var(--error);
+    border-color: var(--error);
+    background-color: rgba(244, 63, 94, 0.05);
+}
+
+.log-line.debug-msg {
+    color: #c084fc;
+    border-color: var(--accent);
+}
+
+/* Hide helper classes */
+.hidden {
+    display: none !important;
+}
