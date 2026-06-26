@@ -4,7 +4,7 @@ A beautiful, modern, and interactive client-side **Low-Code Flow Builder** to vi
 
 ![FlowCraft Preview](https://raw.githubusercontent.com/AyrllanP/FlowCraft/main/preview.png) *(Optional: replace with your actual screenshot)*
 
-## 🚀 Features
+## Features
 
 - **Drag-and-Drop Sidebar:** Drag Triggers, Logic blocks, and Actions onto a canvas.
 - **Dynamic Connections:** Connect nodes dynamically with SVG-rendered flow lines.
@@ -13,7 +13,7 @@ A beautiful, modern, and interactive client-side **Low-Code Flow Builder** to vi
 - **Modern Dark Theme:** Crafted with a premium dark theme UI using CSS variables, outfit typography, and glassmorphic designs.
 - **Pre-configured Templates:** Easily load workflows like *Lead Routing*, *Daily Crypto Alerts*, or *Data Sync* with a single click.
 
-## 🛠️ Node Types
+## Node Types
 
 1. **Triggers:**
    - **Incoming Webhook:** Triggers flows via webhooks.
@@ -26,7 +26,7 @@ A beautiful, modern, and interactive client-side **Low-Code Flow Builder** to vi
    - **Slack Webhook:** Posts notifications to a Slack channel.
    - **Logger / Terminal:** Outputs flow data to a debugging console.
 
-## 💻 Tech Stack
+## Tech Stack
 
 - **Structure:** Semantic HTML5
 - **Style:** Vanilla CSS3 (featuring HSL palettes, smooth animations, and responsive grids)
@@ -34,7 +34,7 @@ A beautiful, modern, and interactive client-side **Low-Code Flow Builder** to vi
 - **Typography:** Google Fonts (Outfit & JetBrains Mono)
 - **Icons:** SVG vector graphics
 
-## ⚙️ Running Locally
+## Running Locally
 
 Since FlowCraft is fully client-side and requires no backend to run, you can launch it instantly:
 
@@ -52,7 +52,7 @@ Since FlowCraft is fully client-side and requires no backend to run, you can lau
    ```
    Open `http://localhost:8000` (or the port specified) in your browser.
 
-## 🔒 Security & Git Best Practices
+## Security & Git Best Practices
 
 Sensitive credentials (such as API keys, webhook URLs, and configurations) should **never** be hardcoded directly into your client-side files.
 - Local secrets, passwords, or test credentials should be kept in local untracked files like `.env` or `config.txt`.
